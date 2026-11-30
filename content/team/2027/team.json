@@ -1,5 +1,12 @@
 [
   {
+    "title": "Academic Champions",
+    "items": [
+      { "role": "FoS Academic Champion", "name": "Timothy Chappell", "image": "Timothy.png" },
+      { "role": "FoE Academic Champion", "name": "Simon Denman", "image": "Simon.png" }
+    ]
+  },
+  {
     "title": "Admin Team",
     "items": [
       { "role": "President", "name": "Zac Knight", "degree": "Master of AI", "image": "Zac.png", "linkedin": "https://www.linkedin.com/in/zac-knight/" },
@@ -33,7 +40,8 @@
     "title": "Growth Team",
     "items": [
       { "role": "Growth Director", "name": "Vera Novitskaia", "degree": "Bachelor of Communication (Promotional Communication)", "image": "Silhouette.png", "linkedin": "https://www.linkedin.com/in/vera-novitskaia/" },
-      { "role": "Growth Officer", "name": "Leena Jeon", "degree": "Bachelor of Business (Accounting)", "image": "Silhouette.png", "linkedin": "https://www.linkedin.com/in/linajeon/" }
+      { "role": "Growth Officer", "name": "Leena Jeon", "degree": "Bachelor of Business (Accounting)", "image": "Silhouette.png", "linkedin": "https://www.linkedin.com/in/linajeon/" },
+      { "role": "Growth Officer", "name": "Liz Zhao", "image": "Silhouette.png" }
     ]
   },
   {

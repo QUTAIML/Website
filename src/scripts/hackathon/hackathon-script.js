@@ -1,8 +1,7 @@
 // src/scripts/hackathon/hackathon-script.js
-// Countdown for the AIML Hackathon 2027. Times are fixed to Brisbane (AEST, UTC+10).
+// Countdown to the AIML Hackathon 2027 reveal. Time is fixed to Brisbane (AEST, UTC+10).
 
-const START = new Date("2027-04-02T17:00:00+10:00").getTime(); // kickoff
-const END = new Date("2027-04-04T20:00:00+10:00").getTime(); // finish
+const REVEAL = new Date("2027-01-01T09:00:00+10:00").getTime();
 
 const section = document.getElementById("hackathon-countdown");
 const grid = document.getElementById("countdown");
@@ -60,25 +59,16 @@ if (section && grid) {
     grid.hidden = done;
     finished.hidden = !done;
     label.hidden = done;
-    if (next === "before") {
-      kicker.textContent = "COMING SOON";
-      label.textContent = "Kicks off 2 April 2027, 5:00pm";
-    } else if (next === "live") {
-      kicker.textContent = "LIVE NOW";
-      label.textContent = "Hacking ends 4 April 2027, 8:00pm";
-    } else {
-      kicker.textContent = "HACKATHON COMPLETE";
-    }
+    kicker.textContent = done ? "REVEALED" : "COMING SOON";
   }
 
   function tick() {
     const now = Date.now();
-    const next = now < START ? "before" : now < END ? "live" : "after";
+    const next = now < REVEAL ? "before" : "after";
     setPhase(next);
     if (next === "after") return;
 
-    const target = next === "before" ? START : END;
-    const diff = Math.max(0, target - now);
+    const diff = Math.max(0, REVEAL - now);
     units.forEach(({ key, size, mod }) => {
       const v = Math.floor(diff / size);
       setDigit(key, pad(mod === Infinity ? v : v % mod));

@@ -98,12 +98,14 @@
 .countdown-number.flip { animation: countdown-flip .45s cubic-bezier(.2,.8,.2,1); }
 .countdown-finished { color: #ddd3dc; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.6; margin: 0; max-width: 34rem; }
 /* Live: pulsing dot beside the kicker. */
-.hackathon-countdown[data-phase="live"] .hackathon-kicker::before { animation: countdown-live 1.2s ease-in-out infinite; background: var(--hack-pink); border-radius: 50%; content: ""; display: inline-block; height: .55rem; margin-right: .6rem; vertical-align: middle; width: .55rem; }
-.hackathon-countdown[data-phase="live"] .countdown-box { border-color: var(--hack-pink); }
+.countdown-notify { align-items: center; background: var(--hack-pink); border-radius: 999px; box-shadow: 0 0 24px rgba(255,0,230,.35); color: #250021; display: inline-flex; font-family: var(--font-body); font-size: .85rem; font-weight: 800; gap: .5rem; letter-spacing: .08em; margin-top: .75rem; padding: .85rem 1.6rem; text-decoration: none; text-transform: uppercase; transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+.countdown-notify span { transition: transform .2s ease; }
+.countdown-notify:hover, .countdown-notify:focus-visible { background: #fff; box-shadow: 0 0 32px rgba(255,139,244,.5); outline: none; transform: translateY(-2px); }
+.countdown-notify:hover span, .countdown-notify:focus-visible span { transform: translateX(3px); }
+.countdown-notify:focus-visible { outline: 3px solid var(--hack-soft-pink); outline-offset: 3px; }
 .hackathon-countdown[data-phase="after"] .countdown-glow { animation: none; opacity: .5; }
 @keyframes countdown-flip { 0% { opacity: 0; transform: translateY(-45%) rotateX(70deg); } 100% { opacity: 1; transform: none; } }
 @keyframes countdown-glow { 0%, 100% { opacity: .65; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
 @keyframes countdown-grid-drift { to { background-position: 29px 29px; } }
-@keyframes countdown-live { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
-@media (prefers-reduced-motion: reduce) { .hackathon-countdown::before, .countdown-glow, .countdown-number.flip, .hackathon-countdown[data-phase="live"] .hackathon-kicker::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hackathon-countdown::before, .countdown-glow, .countdown-number.flip { animation: none; }.countdown-notify, .countdown-notify span { transition: none; } }
 @media (max-width: 760px) { .countdown-grid { gap: .6rem; }.countdown-box { min-width: 64px; padding: .8rem .7rem; }.countdown-number { font-size: 1.8rem; } }

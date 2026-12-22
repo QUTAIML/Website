@@ -102,6 +102,7 @@
 .countdown-notify span { transition: transform .2s ease; }
 .countdown-notify:hover, .countdown-notify:focus-visible { background: #fff; box-shadow: 0 0 32px rgba(255,139,244,.5); outline: none; transform: translateY(-2px); }
 .countdown-notify:hover span, .countdown-notify:focus-visible span { transform: translateX(3px); }
+.countdown-notify[hidden] { display: none; }
 .countdown-notify:focus-visible { outline: 3px solid var(--hack-soft-pink); outline-offset: 3px; }
 .hackathon-countdown[data-phase="after"] .countdown-glow { animation: none; opacity: .5; }
 @keyframes countdown-flip { 0% { opacity: 0; transform: translateY(-45%) rotateX(70deg); } 100% { opacity: 1; transform: none; } }
